@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Coach Bot
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/tg-coach
+ExecStart=/home/ubuntu/tg-coach/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+EnvironmentFile=/home/ubuntu/tg-coach/.env
+
+[Install]
+WantedBy=multi-user.target
